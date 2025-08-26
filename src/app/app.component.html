@@ -1,0 +1,88 @@
+<!-- shell-rimac/src/app/app.component.html -->
+<div class="app-container">
+  <!-- Header -->
+  <header class="app-header" [class.scrolled]="isScrolled">
+    <div class="header-container">
+      <div class="logo" routerLink="/">
+        <div class="logo-icon">R</div>
+        <div>
+          <span class="logo-text">RIMAC</span>
+          <!-- <span class="logo-subtitle">Seguros</span> -->
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          Inicio
+        </a>
+        <a routerLink="/registro" routerLinkActive="active">
+          Crear Cuenta
+        </a>
+        <a href="#">Seguros</a>
+        <a href="#">Nosotros</a>
+        <a href="#">Contacto</a>
+      </nav>
+      <button class="menu-toggle" [class.active]="menuOpen" (click)="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.active]="menuOpen">
+    <a routerLink="/" (click)="toggleMenu()">Inicio</a>
+    <a routerLink="/registro" (click)="toggleMenu()">Crear Cuenta</a>
+    <a href="#" (click)="toggleMenu()">Seguros</a>
+    <a href="#" (click)="toggleMenu()">Nosotros</a>
+    <a href="#" (click)="toggleMenu()">Contacto</a>
+  </div>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Rimac Seguros</h3>
+        <p>Protegiendo a las familias peruanas desde 1896. Somos líderes en innovación y servicio en el sector asegurador.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">t</a>
+          <a href="#" aria-label="Instagram">i</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Seguros</h4>
+        <ul>
+          <li><a href="#">Vehicular</a></li>
+          <li><a href="#">Salud</a></li>
+          <li><a href="#">Vida</a></li>
+          <li><a href="#">SOAT</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Enlaces Rápidos</h4>
+        <ul>
+          <li><a routerLink="/">Inicio</a></li>
+          <li><a routerLink="/registro">Crear Cuenta</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+          <li><a href="#">Política de Privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <p>📍 Av. Paseo de la República 3505, San Isidro</p>
+        <p>📞 (01) 411-1111</p>
+        <p>📧 atención@rimac.com.pe</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Rimac Seguros. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</div>

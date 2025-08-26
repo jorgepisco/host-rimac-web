@@ -1,0 +1,84 @@
+<!-- shell-rimac/src/app/home/home.component.html -->
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">🏆 Líder en seguros desde 1896</span>
+        <h1>Protegemos lo que más te importa</h1>
+        <p>Con más de 125 años de experiencia, en Rimac Seguros cuidamos de ti y tu familia con la mejor protección del mercado.</p>
+        <div class="hero-buttons">
+          <a routerLink="/registro" class="btn-primary">
+            <span>Crear Cuenta</span>
+          </a>
+          <button class="btn-secondary">
+            Cotizar Seguro
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-number">2M+</span>
+              <span class="stat-label">Clientes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">125</span>
+              <span class="stat-label">Años</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">24/7</span>
+              <span class="stat-label">Atención</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Digital</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="features-header">
+      <h2>Nuestros Seguros</h2>
+      <p>Encuentra el seguro perfecto para ti y tu familia con coberturas flexibles y precios competitivos</p>
+    </div>
+    <div class="features-grid">
+      @for (feature of features; track feature) {
+        <div class="feature-card">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+          <a routerLink="/registro" class="feature-link">
+            Conocer más
+          </a>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-container">
+      @for (stat of stats; track stat) {
+        <div class="stat-card">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>¿Listo para proteger lo que más importa?</h2>
+      <p>Únete a millones de peruanos que confían en Rimac Seguros</p>
+      <a routerLink="/registro" class="cta-button">Empieza Ahora</a>
+    </div>
+  </section>
+</div>
